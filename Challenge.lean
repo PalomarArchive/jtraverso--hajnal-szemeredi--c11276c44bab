@@ -23,6 +23,8 @@ We use Mathlib's notions: `G.Coloring (Fin (r + 1))` is a proper colouring with 
 * `HajnalSzemeredi.hajnal_szemeredi`: the theorem.
 * `HajnalSzemeredi.hajnal_szemeredi_exact`: the exact form when `|V| = s (r + 1)`: every colour
   class has exactly `s` vertices (this is the colouring form of Erdős Problem #914).
+* `HajnalSzemeredi.hajnal_szemeredi_of_maxDegree_lt`: the form with any number `k > Δ(G)` of
+  colours, with Mathlib's `G.maxDegree` for `Δ(G)`.
 
 The Mathlib definitions used in these statements are reproduced verbatim, with file and line at
 the pinned Mathlib revision, in `MATHLIB_DEFINITIONS.md` at the root of this repository.
@@ -47,6 +49,15 @@ theorem hajnal_szemeredi_exact {V : Type*} [Fintype V] (G : SimpleGraph V) [Deci
     (r s : ℕ) (hcard : Fintype.card V = s * (r + 1)) (h : ∀ v, G.degree v ≤ r) :
     ∃ C : G.Coloring (Fin (r + 1)), ∀ i : Fin (r + 1),
       (Finset.univ.filter fun v => C v = i).card = s := by
+  sorry
+
+/-- **Hajnal–Szemerédi theorem, any number of colours.** A finite graph has a proper `k`-colouring
+in which any two colour classes differ in size by at most one, for every `k > Δ(G)`. -/
+theorem hajnal_szemeredi_of_maxDegree_lt {V : Type*} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (k : ℕ) (hk : G.maxDegree < k) :
+    ∃ C : G.Coloring (Fin k), ∀ i j : Fin k,
+      (Finset.univ.filter fun v => C v = i).card ≤
+        (Finset.univ.filter fun v => C v = j).card + 1 := by
   sorry
 
 end HajnalSzemeredi

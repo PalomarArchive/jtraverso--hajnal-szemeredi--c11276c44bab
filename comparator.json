@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "HajnalSzemeredi.hajnal_szemeredi",
-    "HajnalSzemeredi.hajnal_szemeredi_exact"
+    "HajnalSzemeredi.hajnal_szemeredi_exact",
+    "HajnalSzemeredi.hajnal_szemeredi_of_maxDegree_lt"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

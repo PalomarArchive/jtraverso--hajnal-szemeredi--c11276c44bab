@@ -5,10 +5,11 @@ Author and maintainer: **Juan Pablo Traverso Gianini**. Licence: Apache-2.0 (see
 **Theorem (Hajnal–Szemerédi 1970; conjectured by Erdős 1964).** Every finite graph with maximum
 degree at most `r` has an *equitable* proper colouring with `r + 1` colours: any two colour classes
 differ in size by at most one. If the number of vertices is `s (r + 1)`, every class has exactly
-`s` vertices (the colouring form of Erdős Problem #914).
+`s` vertices (the colouring form of Erdős Problem #914). Version 2 adds the form with any number
+`k > Δ(G)` of colours (`hajnal_szemeredi_of_maxDegree_lt`, with Mathlib's `SimpleGraph.maxDegree`).
 
 The audited statements are in [`Challenge.lean`](Challenge.lean) (Mathlib imports only, Mathlib's
-`SimpleGraph.Coloring` and `SimpleGraph.degree`); the proofs are in [`Solution.lean`](Solution.lean)
+`SimpleGraph.Coloring`, `SimpleGraph.degree` and `SimpleGraph.maxDegree`); the proofs are in [`Solution.lean`](Solution.lean)
 and the library [`HajnalSzemeredi/`](HajnalSzemeredi). [`comparator.json`](comparator.json) lists
 the compared theorems and [`MATHLIB_DEFINITIONS.md`](MATHLIB_DEFINITIONS.md) reproduces verbatim the Mathlib definitions
 used by the statements (at the pinned Mathlib revision), and

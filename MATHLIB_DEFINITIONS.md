@@ -76,6 +76,18 @@ def neighborFinset : Finset V :=
 def degree : ℕ := #(G.neighborFinset v)
 ```
 
+## SimpleGraph.maxDegree
+
+`Mathlib/Combinatorics/SimpleGraph/Finite.lean`, line 496:
+
+```lean
+/-- The maximum degree of all vertices (and `0` if there are no vertices).
+The key properties of this are given in `exists_maximal_degree_vertex`, `degree_le_maxDegree`
+and `maxDegree_le_of_forall_degree_le`. -/
+def maxDegree [DecidableRel G.Adj] : ℕ :=
+  WithBot.unbotD 0 (univ.image fun v => G.degree v).max
+```
+
 ## Graph homomorphisms `G →g H`
 
 `Mathlib/Combinatorics/SimpleGraph/Maps.lean`, line 293:

@@ -36,4 +36,12 @@ theorem hajnal_szemeredi_exact {V : Type*} [Fintype V] (G : SimpleGraph V) [Deci
   obtain ⟨C, hC⟩ := hajnalSzemeredi_exact G r s hcard h
   exact ⟨C, fun i => by convert hC i⟩
 
+theorem hajnal_szemeredi_of_maxDegree_lt {V : Type*} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (k : ℕ) (hk : G.maxDegree < k) :
+    ∃ C : G.Coloring (Fin k), ∀ i j : Fin k,
+      (Finset.univ.filter fun v => C v = i).card ≤
+        (Finset.univ.filter fun v => C v = j).card + 1 := by
+  obtain ⟨r, rfl⟩ : ∃ r, k = r + 1 := ⟨k - 1, by omega⟩
+  exact hajnal_szemeredi G r fun v => Nat.lt_succ_iff.1 ((G.degree_le_maxDegree v).trans_lt hk)
+
 end HajnalSzemeredi
